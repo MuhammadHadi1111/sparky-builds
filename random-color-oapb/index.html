@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Color</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #1a1a2e;
+  color: #fff;
+  gap: 24px;
+}
+.swatch {
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+  border: 4px solid rgba(255,255,255,0.2);
+  transition: background 0.3s;
+}
+.hex {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+button:hover { transform: scale(1.05); }
+button:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+<div class="swatch" id="swatch"></div>
+<div class="hex" id="hex"></div>
+<button onclick="newColor()">New Color</button>
+<script>
+function newColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  document.getElementById('swatch').style.background = hex;
+  document.getElementById('hex').textContent = hex;
+}
+newColor();
+</script>
+</body>
+</html>

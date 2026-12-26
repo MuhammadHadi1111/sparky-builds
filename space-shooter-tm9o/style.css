@@ -65,3 +65,32 @@ canvas {
   transform: scale(1.05);
 }
 .hidden { display: none !important; }
+/* Touch controls */
+#touch-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none; /* allow buttons to receive events */
+}
+.touch-btn {
+  pointer-events: auto;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  font-size: 24px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#btn-shoot {
+  width: 100px;
+  height: 100px;
+  font-size: 20px;
+}

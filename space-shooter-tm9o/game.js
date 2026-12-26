@@ -17,6 +17,23 @@ startBtn.addEventListener('click', () => {
   game.loop();
 });
 
+// Touch / mouse button handling
+const btnLeft = document.getElementById('btn-left');
+const btnRight = document.getElementById('btn-right');
+const btnShoot = document.getElementById('btn-shoot');
+
+function setKey(key, val) { keys[key] = val; }
+function addControl(btn, key) {
+  btn.addEventListener('touchstart', e => { e.preventDefault(); setKey(key, true); });
+  btn.addEventListener('touchend', e => { e.preventDefault(); setKey(key, false); });
+  btn.addEventListener('mousedown', e => { e.preventDefault(); setKey(key, true); });
+  btn.addEventListener('mouseup', e => { e.preventDefault(); setKey(key, false); });
+  btn.addEventListener('mouseleave', () => setKey(key, false));
+}
+addControl(btnLeft, 'ArrowLeft');
+addControl(btnRight, 'ArrowRight');
+addControl(btnShoot, ' ');
+
 class Game {
   constructor() {
     this.player = { x: 240, y: 580, w: 40, h: 30, speed: 5 };

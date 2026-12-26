@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Color</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+      gap: 24px;
+    }
+
+    .swatch {
+      width: 200px;
+      height: 200px;
+      border-radius: 16px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.3s;
+    }
+
+    .hex {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    button {
+      padding: 12px 32px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #e94560;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #c73650;
+    }
+  </style>
+</head>
+<body>
+  <div class="swatch" id="swatch"></div>
+  <div class="hex" id="hex">#000000</div>
+  <button id="btn">New Color</button>
+
+  <script>
+    const swatch = document.getElementById('swatch');
+    const hexEl = document.getElementById('hex');
+    const btn = document.getElementById('btn');
+
+    function randomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+      swatch.style.background = hex;
+      hexEl.textContent = hex.toUpperCase();
+    }
+
+    btn.addEventListener('click', randomColor);
+    randomColor();
+  </script>
+</body>
+</html>
